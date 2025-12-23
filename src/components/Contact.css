@@ -1,0 +1,212 @@
+.contact {
+  padding: 100px 0;
+  background: #0f1629;
+  position: relative;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-card {
+  padding: 3rem;
+  text-align: center;
+  opacity: 0;
+  animation: fadeInLeft 1s ease forwards;
+}
+
+.intro-icon {
+  font-size: 3rem;
+  color: #00d4ff;
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.intro-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.intro-card p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin-bottom: 2rem;
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.location-info svg {
+  color: #00d4ff;
+}
+
+.contact-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: fadeInRight 1s ease 0.2s forwards;
+}
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-method::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.contact-method:hover::before {
+  left: 100%;
+}
+
+.contact-method:hover {
+  transform: translateY(-5px) translateX(10px);
+  border-color: rgba(0, 212, 255, 0.4);
+}
+
+.method-icon {
+  font-size: 1.8rem;
+  padding: 16px;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.contact-method:hover .method-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+}
+
+.method-content {
+  flex: 1;
+}
+
+.method-content h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.method-content p {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.method-arrow {
+  font-size: 1.5rem;
+  color: #00d4ff;
+  transition: all 0.3s ease;
+}
+
+.contact-method:hover .method-arrow {
+  transform: translateX(5px);
+}
+
+.contact-cta {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-card {
+  padding: 3rem;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.5s forwards;
+}
+
+.cta-card h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.cta-card p {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Staggered animations for contact methods */
+.contact-method:nth-child(1) { animation-delay: 0.1s; }
+.contact-method:nth-child(2) { animation-delay: 0.2s; }
+.contact-method:nth-child(3) { animation-delay: 0.3s; }
+.contact-method:nth-child(4) { animation-delay: 0.4s; }
+
+@media (max-width: 768px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .intro-card,
+  .cta-card {
+    padding: 2rem;
+  }
+  
+  .contact-method {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  
+  .method-icon {
+    font-size: 1.5rem;
+    padding: 12px;
+  }
+  
+  .intro-card h3 {
+    font-size: 1.6rem;
+  }
+  
+  .cta-card h3 {
+    font-size: 1.5rem;
+  }
+}

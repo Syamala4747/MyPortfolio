@@ -1,0 +1,247 @@
+.about {
+  padding: 100px 0;
+  background: #0a0f1c;
+  position: relative;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(91, 33, 182, 0.05) 0%, transparent 50%);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.about-card,
+.education-card {
+  padding: 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+  transition: all 0.4s ease;
+}
+
+.about-left {
+  animation: fadeInLeft 1s ease forwards;
+}
+
+.about-right {
+  animation: fadeInRight 1s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.about-header,
+.education-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.about-icon,
+.education-icon {
+  font-size: 2rem;
+  color: #00d4ff;
+  padding: 12px;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 16px;
+}
+
+.about-card h3,
+.education-card h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.about-card p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.highlight-item:hover {
+  background: rgba(0, 212, 255, 0.1);
+  transform: translateX(10px);
+  border-color: rgba(0, 212, 255, 0.4);
+}
+
+.highlight-icon {
+  font-size: 1.5rem;
+  color: #00d4ff;
+  min-width: 24px;
+}
+
+.highlight-item h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.highlight-item p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.education-timeline {
+  position: relative;
+}
+
+.education-timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #00d4ff, #5b21b6);
+}
+
+.education-item {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.education-dot {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #00d4ff, #5b21b6);
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.education-content {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.education-content:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+}
+
+.education-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.education-item h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.year {
+  background: linear-gradient(135deg, #00d4ff, #5b21b6);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.course {
+  color: #00d4ff;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.college {
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.grade {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+  padding: 8px 16px;
+  border-radius: 12px;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .about-card,
+  .education-card {
+    padding: 2rem;
+  }
+  
+  .highlights {
+    gap: 1rem;
+  }
+  
+  .highlight-item {
+    padding: 1rem;
+  }
+  
+  .education-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .education-timeline::before {
+    left: 10px;
+  }
+  
+  .education-dot {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .education-item {
+    gap: 1.5rem;
+  }
+}
