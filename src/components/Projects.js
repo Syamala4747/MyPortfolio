@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaExternalLinkAlt, FaGithub, FaCode, FaCalendarAlt } from 'react-icons/fa';
 import './Projects.css';
 

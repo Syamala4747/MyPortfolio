@@ -1,5 +1,4 @@
-import React from 'react';
-import { FaGraduationCap, FaCode, FaUsers, FaLightbulb, FaRocket } from 'react-icons/fa';
+import { FaGraduationCap, FaCode, FaLightbulb, FaRocket } from 'react-icons/fa';
 import './About.css';
 
 const About = () => {

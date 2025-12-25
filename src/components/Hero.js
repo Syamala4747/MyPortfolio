@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight, FaDownload, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
 import './Hero.css';
 

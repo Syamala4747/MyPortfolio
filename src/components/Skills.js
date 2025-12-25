@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaCode, FaDatabase, FaServer, FaGlobe, FaCloud } from 'react-icons/fa';
 import './Skills.css';
 
