@@ -1,0 +1,109 @@
+.achievements {
+  background: var(--surface-base);
+  position: relative;
+  overflow: hidden;
+  transition: background .35s ease;
+}
+
+.achievements-deco { position: absolute; inset: 0; pointer-events: none; }
+.ach-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .18;
+}
+.ab1 {
+  width: 420px; height: 420px;
+  top: -100px; left: -100px;
+  background: radial-gradient(circle, #6366f1, transparent 70%);
+  animation: floatSlow 16s ease-in-out infinite;
+}
+.ab2 {
+  width: 320px; height: 320px;
+  bottom: -80px; right: -60px;
+  background: radial-gradient(circle, #a78bfa, transparent 70%);
+  animation: floatSlow 20s ease-in-out infinite reverse;
+}
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ach-card {
+  padding: 1.85rem 1.85rem 1.85rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left accent bar */
+.ach-accent {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  border-radius: 18px 0 0 18px;
+  transition: width .3s ease;
+}
+.ach-card:hover .ach-accent {
+  width: 6px;
+}
+
+.ach-top {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-bottom: 1rem;
+}
+
+.ach-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: transform .35s cubic-bezier(.22,.68,0,1.4);
+}
+
+.ach-card:hover .ach-icon {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.ach-type {
+  display: block;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .18rem;
+}
+
+.ach-year {
+  font-size: .85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ach-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: .7rem;
+  letter-spacing: -.01em;
+}
+
+.ach-desc {
+  font-size: .9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .ach-grid { grid-template-columns: 1fr; }
+  .ach-card { padding: 1.4rem 1.4rem 1.4rem 1.75rem; }
+}

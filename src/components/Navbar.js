@@ -1,49 +1,73 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import { FaMoon, FaSun } from 'react-icons/fa';
+import { ThemeContext } from '../App';
 import './Navbar.css';
 
+const NAV_LINKS = [
+  { label: 'Home',         id: 'home' },
+  { label: 'About',        id: 'about' },
+  { label: 'Skills',       id: 'skills' },
+  { label: 'Projects',     id: 'projects' },
+  { label: 'Experience',   id: 'workexp' },
+  { label: 'Achievements', id: 'achievements' },
+  { label: 'Contact',      id: 'contact' },
+];
+
 const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [open, setOpen]       = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    setIsMobileMenuOpen(false);
+  const goto = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setOpen(false);
   };
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+    <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="container">
-        <div className="nav-content">
-          <div className="nav-logo">
-            <span className="logo-text">Syamala</span>
-            <div className="logo-dot"></div>
-          </div>
+        <div className="nav-inner">
+          {/* Logo */}
+          <button className="nav-logo" onClick={() => goto('home')}>
+            <span>Syamala</span><span className="logo-dot" />
+          </button>
 
-          <div className={`nav-menu ${isMobileMenuOpen ? 'active' : ''}`}>
-            <button onClick={() => scrollToSection('home')} className="nav-link">Home</button>
-            <button onClick={() => scrollToSection('about')} className="nav-link">About</button>
-            <button onClick={() => scrollToSection('skills')} className="nav-link">Skills</button>
-            <button onClick={() => scrollToSection('projects')} className="nav-link">Projects</button>
-            <button onClick={() => scrollToSection('experience')} className="nav-link">Experience</button>
-            <button onClick={() => scrollToSection('contact')} className="nav-link">Contact</button>
-          </div>
+          {/* Links */}
+          <ul className={`nav-links${open ? ' open' : ''}`}>
+            {NAV_LINKS.map(l => (
+              <li key={l.id}>
+                <button className="nav-link" onClick={() => goto(l.id)}>{l.label}</button>
+              </li>
+            ))}
+          </ul>
 
-          <div
-            className={`hamburger ${isMobileMenuOpen ? 'active' : ''}`}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
+          {/* Right actions */}
+          <div className="nav-right">
+            <button
+              className="theme-btn"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+            >
+              <span className={`theme-track${theme === 'dark' ? ' dark' : ''}`}>
+                <FaSun  className="t-icon sun"  />
+                <FaMoon className="t-icon moon" />
+                <span className="thumb" />
+              </span>
+            </button>
+
+            <button
+              className={`burger${open ? ' open' : ''}`}
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle menu"
+            >
+              <span /><span /><span />
+            </button>
           </div>
         </div>
       </div>

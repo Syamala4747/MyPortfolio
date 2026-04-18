@@ -1,72 +1,102 @@
-import { FaExternalLinkAlt, FaGithub, FaCode, FaCalendarAlt } from 'react-icons/fa';
+import React from 'react';
+import { FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
+import useScrollReveal from '../hooks/useScrollReveal';
 import './Projects.css';
 
+const projects = [
+  {
+    title: 'SmartStay Hotel Booking',
+    desc: 'Full-stack hotel booking platform with user authentication, secure payment integration, real-time booking management, and Cloudinary-based image uploads.',
+    tech: ['React.js', 'Nest.js', 'PostgreSQL'],
+    demo: 'https://smartstayhotelbooking.vercel.app/',
+    github: 'https://github.com/Syamala4747/SmartStayHotelBooking.git',
+    date: 'November 2025',
+    color: '#6366f1',
+  },
+  {
+    title: 'Expense Tracker',
+    desc: 'Full-stack expense & income tracker with JWT authentication, CRUD operations, Cloudinary profile photos, and clean form validations. Deployed on Vercel.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Cloudinary'],
+    demo: 'https://expense-tracker-delta-seven-83.vercel.app/',
+    github: 'https://github.com/Syamala4747/ExpenseTracker.git',
+    date: 'March 2025',
+    color: '#8b5cf6',
+  },
+  {
+    title: 'To Do List',
+    desc: 'Clean and intuitive task management app with full CRUD functionality — create, update, and delete tasks with a responsive, user-friendly interface. Deployed on Render.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    demo: 'https://todolist-client-kic3.onrender.com/tasks',
+    github: 'https://github.com/Syamala4747/ToDoList',
+    date: 'November 2024',
+    color: '#a78bfa',
+  },
+];
+
 const Projects = () => {
-  const projects = [
-    {
-      title: "SmartStay Hotel Booking",
-      description: "A comprehensive hotel booking platform built with the MERN stack featuring user authentication, secure payment integration, and real-time booking management with Cloudinary integration.",
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Cloudinary"],
-      demo: "https://smartstayhotelbooking.vercel.app/",
-      github: "https://github.com/Syamala4747/SmartStayHotelBooking.git",
-      date: "December 2024",
-      featured: true
-    },
-    {
-      title: "Expense Tracker",
-      description: "A full-stack expense and income tracking application with secure user authentication, comprehensive financial management features, and clean UI with form validations.",
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT"],
-      demo: "https://expense-tracker-delta-seven-83.vercel.app/",
-      github: "https://github.com/Syamala4747/ExpenseTracker.git",
-      date: "March 2024",
-      featured: true
-    },
-    {
-      title: "Vedic Vision 2K25",
-      description: "Contributed to the development of a bootcamp and hackathon platform using MERN stack and Tailwind CSS. Implemented team voting system and role-based dashboards.",
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-      demo: "http://vedicvision.co.in",
-      github: "https://github.com/Syamala4747/vedic-vision.git",
-      date: "August 2024",
-      featured: false
-    }
-  ];
+  useScrollReveal();
 
   return (
     <section id="projects" className="projects">
+      <div className="projects-deco" aria-hidden="true">
+        <div className="pd-blob pd1" />
+        <div className="pd-blob pd2" />
+      </div>
+
       <div className="container">
-        <h2 className="section-title">Featured Projects</h2>
-        
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div key={index} className={`project-card glass-card ${project.featured ? 'featured' : ''}`}>
-              {project.featured && <div className="featured-badge">Featured</div>}
-              
-              <div className="project-icon">
-                <FaCode />
-              </div>
-              
-              <div className="project-header">
-                <h3 className="project-title">{project.title}</h3>
-                <div className="project-date">
-                  <FaCalendarAlt />
-                  <span>{project.date}</span>
+        <div data-reveal>
+          <span className="section-label">Portfolio</span>
+          <h2 className="section-title">Featured Projects</h2>
+          <p className="section-sub">
+            Full-stack applications built end-to-end — from database design to deployment.
+          </p>
+        </div>
+
+        <div className="proj-grid">
+          {projects.map((p, i) => (
+            <div
+              className="proj-card card"
+              key={i}
+              data-reveal
+              data-delay={String(i + 1)}
+            >
+              {/* Coloured top stripe */}
+              <div className="proj-stripe" style={{ background: p.color }} />
+
+              {/* Icon + date */}
+              <div className="proj-meta-top">
+                <div className="proj-icon" style={{ background: `${p.color}18`, color: p.color }}>
+                  <FaCode />
                 </div>
+                <span className="proj-date">{p.date}</span>
               </div>
-              
-              <p className="project-description">{project.description}</p>
-              
-              <div className="tech-stack">
-                {project.tech.map((tech, i) => (
-                  <span key={i} className="tech-tag">{tech}</span>
+
+              <h3 className="proj-title">{p.title}</h3>
+              <p className="proj-desc">{p.desc}</p>
+
+              <div className="proj-tags">
+                {p.tech.map((t, ti) => (
+                  <span key={ti} className="proj-tag" style={{ '--tc': p.color }}>{t}</span>
                 ))}
               </div>
 
-              <div className="project-links">
-                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  <FaExternalLinkAlt /> Live Demo
+              {/* Prominent action buttons */}
+              <div className="proj-actions">
+                <a
+                  href={p.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="proj-demo-btn"
+                  style={{ background: `linear-gradient(135deg, ${p.color}, #8b5cf6)` }}
+                >
+                  <FaExternalLinkAlt /> View Live Demo
                 </a>
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="proj-gh-btn"
+                >
                   <FaGithub /> GitHub
                 </a>
               </div>

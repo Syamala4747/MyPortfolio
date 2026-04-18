@@ -3,29 +3,18 @@ import { FaHeart, FaArrowUp } from 'react-icons/fa';
 import './Footer.css';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
+  const year = new Date().getFullYear();
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-content">
-          <div className="footer-text">
-            <p>
-              © {currentYear} Naga Syamala Chintapalli. Made with <FaHeart className="heart" /> using React.js
-            </p>
-          </div>
-          
-          <button 
-            onClick={scrollToTop}
-            className="scroll-to-top"
-            aria-label="Scroll to top"
+        <div className="footer-inner">
+          <p className="footer-copy">
+            © {year} Naga Syamala Chintapalli · Made with <FaHeart className="heart" /> using React.js
+          </p>
+          <button
+            className="back-top"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Back to top"
           >
             <FaArrowUp />
           </button>
